@@ -1,0 +1,35 @@
+:root {
+
+    /* Backgrounds */
+
+    --bg-primary: #212121;
+    --bg-secondary: #2f2f2f;
+    --bg-card: #303030;
+    --bg-hover: #3b3b3b;
+
+    /* Text */
+
+    --text-primary: #ECECEC;
+    --text-secondary: #B4B4B4;
+    --text-muted: #8E8E8E;
+
+    /* Border */
+
+    --border: #424242;
+
+    /* Accent */
+
+    --accent: #10A37F;
+    --accent-hover: #0E8F70;
+
+    /* Status */
+
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+
+    /* Radius */
+
+    --radius: 14px;
+
+}
