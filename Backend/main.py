@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from config import settings
+from routes.generate import router
 
 app=FastAPI()
+app.include_router(router)
 
 @app.get("/information", tags=["Information"])
 async def get_information():
