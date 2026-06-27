@@ -1,5 +1,6 @@
 import "./Home.css";
 import Header from "../components/Header";
+import TranscriptInput from "../components/TranscriptInput";
 
 const Home = () => {
     return (
@@ -9,11 +10,7 @@ const Home = () => {
 
             <main className="content">
 
-                <section className="left-panel">
-
-                    Meeting Transcript
-
-                </section>
+                <TranscriptInput/>
 
                 <section className="right-panel">
 
