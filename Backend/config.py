@@ -1,0 +1,12 @@
+from pydantic_settings import BaseSettings
+from pydantic import Field
+
+class Settings(BaseSettings):
+    PROJECT_NAME: str = Field(alias="ProjectName")
+    PROJECT_DESCRIPTION: str = Field(alias="ProjectDescription")
+    PROJECT_VERSION: str = Field(alias="ProjectVersion")
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
