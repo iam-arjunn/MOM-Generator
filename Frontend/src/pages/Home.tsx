@@ -1,33 +1,44 @@
 import "./Home.css";
+
 import Header from "../components/Header";
 import TranscriptInput from "../components/TranscriptInput";
+import MeetingSummary from "../components/MeetingSummary";
+import AIPipeline from "../components/AIProcessing";
 
 const Home = () => {
+
     return (
+
         <div className="home">
 
             <Header />
 
-            <main className="content">
+            <div className="top-section">
 
-                <TranscriptInput/>
+                <div className="transcript-panel">
 
-                <section className="right-panel">
+                    <TranscriptInput />
 
-                    Generated MOM
+                </div>
 
-                </section>
+                <div className="pipeline-panel">
 
-            </main>
+                    <AIPipeline />
 
-            <footer className="bottom-panel">
+                </div>
 
-                AI Processing Pipeline
+            </div>
 
-            </footer>
+            <div className="summary-panel">
+
+                <MeetingSummary />
+
+            </div>
 
         </div>
+
     );
+
 };
 
 export default Home;

@@ -1,0 +1,75 @@
+.summary-card{
+
+    margin-top:28px;
+
+    padding:22px;
+
+    border-radius:16px;
+
+    background:linear-gradient(
+        180deg,
+        rgba(16,163,127,.12),
+        rgba(16,163,127,.04)
+    );
+
+    border:1px solid rgba(16,163,127,.25);
+
+}
+
+.meeting-title{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.meeting-description{
+
+    color:var(--text-secondary);
+
+    line-height:1.7;
+
+    margin-bottom:22px;
+
+}
+
+.meeting-meta{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:14px;
+
+}
+
+.meta-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px;
+
+    background:rgba(255,255,255,.04);
+
+    border-radius:12px;
+
+}
+
+.meta-item svg{
+
+    color:var(--accent);
+
+}
+
+.meta-item span{
+
+    font-size:14px;
+
+}

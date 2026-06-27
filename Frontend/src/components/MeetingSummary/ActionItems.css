@@ -1,0 +1,73 @@
+.action-items{
+
+    margin-top:28px;
+
+}
+
+.task-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.task-card{
+
+    padding:18px;
+
+    background:var(--bg-secondary);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    transition:.2s;
+
+}
+
+.task-card:hover{
+
+    border-color:var(--accent);
+
+}
+
+.task-owner{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.task-owner svg{
+
+    color:var(--accent);
+
+}
+
+.task-card p{
+
+    margin:16px 0;
+
+    color:var(--text-secondary);
+
+}
+
+.task-date{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:var(--text-muted);
+
+    font-size:14px;
+
+}

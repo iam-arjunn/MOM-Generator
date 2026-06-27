@@ -1,0 +1,53 @@
+.decision-list{
+
+    margin-top:28px;
+
+}
+
+.decision-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.decision-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:var(--bg-secondary);
+
+    border:1px solid var(--border);
+
+    transition:.2s;
+
+}
+
+.decision-card:hover{
+
+    border-color:var(--accent);
+
+}
+
+.decision-card svg{
+
+    color:var(--success);
+
+}
+
+.decision-card span{
+
+    color:var(--text-primary);
+
+}

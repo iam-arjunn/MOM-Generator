@@ -1,0 +1,59 @@
+.executive-summary{
+
+    margin-top:28px;
+
+}
+
+.section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+.section-header svg{
+
+    color:var(--accent);
+
+}
+
+.section-header h3{
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.summary-content{
+
+    padding:20px;
+
+    background:var(--bg-secondary);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+}
+
+.summary-content p{
+
+    color:var(--text-secondary);
+
+    line-height:1.9;
+
+    margin-bottom:16px;
+
+}
+
+.summary-content p:last-child{
+
+    margin-bottom:0;
+
+}
