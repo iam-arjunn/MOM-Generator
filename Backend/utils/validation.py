@@ -2,7 +2,7 @@ from fastapi import HTTPException
 
 
 MIN_LENGTH = 20
-MAX_LENGTH = 50000
+MAX_LENGTH = 150_000
 
 
 def validate_input(text: str) -> str:
