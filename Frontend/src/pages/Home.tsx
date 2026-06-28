@@ -1,12 +1,12 @@
 import "./Home.css";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 import Header from "../components/Header";
 import TranscriptInput from "../components/TranscriptInput";
 import MeetingSummary from "../components/MeetingSummary";
 import AIPipeline from "../components/AIProcessing";
-import Notification from "../components/Notification";
 
 import { generateMOM } from "../services/api";
 import type { GenerateResponse } from "../services/api";
@@ -18,29 +18,14 @@ const Home = () => {
     const [meeting, setMeeting] =
         useState<GenerateResponse | null>(null);
 
-    const [notification, setNotification] = useState<{
-        type: "warning" | "error";
-        message: string;
-    } | null>(null);
-
-    useEffect(() => {
-
-        if (!notification) return;
-
-        const timer = setTimeout(() => {
-            setNotification(null);
-        }, 5000);
-
-        return () => clearTimeout(timer);
-
-    }, [notification]);
-
     const handleGenerate = async (
         file?: File,
         text?: string
     ) => {
 
-        setNotification(null);
+        const loadingToast = toast.loading(
+            "Generating meeting minutes..."
+        );
 
         try {
 
@@ -53,41 +38,53 @@ const Home = () => {
 
             setMeeting(response);
 
+            toast.dismiss(loadingToast);
+
+            toast.success(
+                "Meeting minutes generated successfully."
+            );
+
         }
         catch (error) {
 
-            console.error(error);
+            toast.dismiss(loadingToast);
 
-            let message = "Failed to generate meeting minutes.";
+            console.error(error);
 
             if (error instanceof Error) {
 
-                if (error.message.includes("RESOURCE_EXHAUSTED")) {
+                if (
+                    error.message.includes("RESOURCE_EXHAUSTED")
+                ) {
 
-                    message =
-                        "AI quota exceeded. Please try again later.";
+                    toast.error(
+                        "AI quota exceeded. Please try again later."
+                    );
 
                 }
                 else if (
                     error.message.includes("Failed to fetch")
                 ) {
 
-                    message =
-                        "Unable to connect to the backend server.";
+                    toast.error(
+                        "Unable to connect to the backend server."
+                    );
 
                 }
                 else {
 
-                    message = error.message;
+                    toast.error(error.message);
 
                 }
 
             }
+            else {
 
-            setNotification({
-                type: "error",
-                message
-            });
+                toast.error(
+                    "Failed to generate meeting minutes."
+                );
+
+            }
 
         }
         finally {
@@ -98,29 +95,23 @@ const Home = () => {
 
     };
 
+    const handleWarning = (
+        message: string
+    ) => {
+
+        toast(message, {
+
+            icon: "⚠️"
+
+        });
+
+    };
+
     return (
 
         <div className="home">
 
             <Header />
-
-            {
-
-                notification && (
-
-                    <Notification
-
-                        type={notification.type}
-
-                        message={notification.message}
-
-                        onClose={() => setNotification(null)}
-
-                    />
-
-                )
-
-            }
 
             <div className="top-section">
 
@@ -132,12 +123,7 @@ const Home = () => {
 
                         onGenerate={handleGenerate}
 
-                        onWarning={(message) =>
-                            setNotification({
-                                type: "warning",
-                                message
-                            })
-                        }
+                        onWarning={handleWarning}
 
                     />
 
