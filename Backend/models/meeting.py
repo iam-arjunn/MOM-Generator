@@ -10,5 +10,6 @@ class ActionItem(BaseModel):
 class MeetingResponse(BaseModel):
     title: str
     executive_summary: str
+    total_duration: str | None = None
     decisions: list[str]
     action_items: list[ActionItem]

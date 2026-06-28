@@ -11,5 +11,6 @@ class GenerateResponse(BaseModel):
     pipeline: list[PipelineStep]
     meetingTitle: str
     meetingSummary: str
+    totalDuration: str | None
     decisions: list[str]
     actionItems: list[ActionItem]

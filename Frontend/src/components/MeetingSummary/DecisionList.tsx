@@ -2,14 +2,15 @@ import "./DecisionList.css";
 
 import { Check } from "lucide-react";
 
-const decisions = [
-    "Use Ollama locally for AI inference",
-    "Validate structured JSON responses",
-    "Store prompts in a separate prompts folder",
-    "Implement retry mechanism for invalid responses"
-];
+import type { GenerateResponse } from "../../services/api";
 
-const DecisionList = () => {
+interface DecisionListProps {
+    meeting: GenerateResponse;
+}
+
+const DecisionList = ({
+    meeting
+}: DecisionListProps) => {
 
     return (
 
@@ -23,20 +24,32 @@ const DecisionList = () => {
 
             <div className="decision-container">
 
-                {decisions.map((decision, index) => (
+                {
 
-                    <div
-                        className="decision-card"
-                        key={index}
-                    >
+                    meeting.decisions.length === 0 ? (
 
-                        <Check size={18} />
+                        <p>No key decisions were identified.</p>
 
-                        <span>{decision}</span>
+                    ) : (
 
-                    </div>
+                        meeting.decisions.map((decision, index) => (
 
-                ))}
+                            <div
+                                className="decision-card"
+                                key={index}
+                            >
+
+                                <Check size={18} />
+
+                                <span>{decision}</span>
+
+                            </div>
+
+                        ))
+
+                    )
+
+                }
 
             </div>
 

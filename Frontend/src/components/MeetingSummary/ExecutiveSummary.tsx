@@ -2,7 +2,15 @@ import "./ExecutiveSummary.css";
 
 import { FileText } from "lucide-react";
 
-const ExecutiveSummary = () => {
+import type { GenerateResponse } from "../../services/api";
+
+interface ExecutiveSummaryProps {
+    meeting: GenerateResponse;
+}
+
+const ExecutiveSummary = ({
+    meeting
+}: ExecutiveSummaryProps) => {
 
     return (
 
@@ -20,18 +28,7 @@ const ExecutiveSummary = () => {
 
                 <p>
 
-                    The meeting focused on planning the next sprint for the
-                    MOM Generator application. The team discussed frontend
-                    architecture, backend integration using FastAPI,
-                    prompt engineering with Ollama, and project timelines.
-
-                </p>
-
-                <p>
-
-                    Responsibilities were assigned to team members, technical
-                    decisions were finalized, and upcoming milestones were
-                    agreed upon to ensure timely delivery.
+                    {meeting.meetingSummary}
 
                 </p>
 

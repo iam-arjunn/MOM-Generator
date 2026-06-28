@@ -4,6 +4,7 @@ from utils.prompt_helper import load_prompt
 from utils.llm_helper import get_generation_llm
 from services.retry_service import invoke_with_retry
 from models.meeting import MeetingResponse
+from utils.duration_utils import extract_meeting_duration
 
 
 async def mom_generator(transcript: str) -> MeetingResponse:
@@ -29,5 +30,6 @@ async def mom_generator(transcript: str) -> MeetingResponse:
             "transcript": transcript
             }
             )
+    response.total_duration = extract_meeting_duration(transcript)
 
     return response

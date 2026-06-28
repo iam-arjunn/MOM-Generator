@@ -9,11 +9,35 @@ import {
     Sparkles
 } from "lucide-react";
 
-const TranscriptInput = () => {
+interface TranscriptInputProps {
 
-    const [mode, setMode] = useState<"upload" | "paste">("upload");
+    loading: boolean;
 
-    const [file, setFile] = useState<File | null>(null);
+    onGenerate: (
+        file: File | undefined,
+        text: string
+    ) => void;
+
+    onWarning: (
+        message: string
+    ) => void;
+
+}
+
+const TranscriptInput = ({
+    loading,
+    onGenerate,
+    onWarning
+}: TranscriptInputProps) => {
+
+    const [mode, setMode] =
+        useState<"upload" | "paste">("upload");
+
+    const [file, setFile] =
+        useState<File | null>(null);
+
+    const [text, setText] =
+        useState("");
 
     const handleFileChange = (
         event: React.ChangeEvent<HTMLInputElement>
@@ -22,6 +46,36 @@ const TranscriptInput = () => {
         if (!event.target.files?.length) return;
 
         setFile(event.target.files[0]);
+
+    };
+
+    const clearInput = () => {
+
+        setFile(null);
+
+        setText("");
+
+    };
+
+    const handleGenerate = () => {
+
+        if (
+            !file &&
+            text.trim() === ""
+        ) {
+
+            onWarning(
+                "Please upload a DOCX file or paste a meeting transcript."
+            );
+
+            return;
+
+        }
+
+        onGenerate(
+            file ?? undefined,
+            text
+        );
 
     };
 
@@ -35,12 +89,16 @@ const TranscriptInput = () => {
 
                     <FileText size={20} />
 
-                    <span>Meeting Transcript</span>
+                    <span>
+                        Meeting Transcript
+                    </span>
 
                 </div>
 
                 <p>
+
                     Upload a document or paste your transcript.
+
                 </p>
 
             </div>
@@ -48,95 +106,192 @@ const TranscriptInput = () => {
             <div className="tab-container">
 
                 <button
-                    className={mode === "upload" ? "tab active" : "tab"}
-                    onClick={() => setMode("upload")}
+
+                    className={
+                        mode === "upload"
+                            ? "tab active"
+                            : "tab"
+                    }
+
+                    onClick={() =>
+                        setMode("upload")
+                    }
+
                 >
+
                     Upload File
+
                 </button>
 
                 <button
-                    className={mode === "paste" ? "tab active" : "tab"}
-                    onClick={() => setMode("paste")}
+
+                    className={
+                        mode === "paste"
+                            ? "tab active"
+                            : "tab"
+                    }
+
+                    onClick={() =>
+                        setMode("paste")
+                    }
+
                 >
+
                     Paste Transcript
+
                 </button>
 
             </div>
 
-            {mode === "upload" && (
+            {
 
-                <>
+                mode === "upload" && (
 
-                    {!file && (
+                    <>
 
-                        <>
-                            <input
-                                id="upload"
-                                type="file"
-                                accept=".doc,.docx"
-                                hidden
-                                onChange={handleFileChange}
-                            />
+                        {
 
-                            <label
-                                htmlFor="upload"
-                                className="upload-area"
-                            >
+                            !file && (
 
-                                <Upload size={34} />
+                                <>
 
-                                <h3>Drop your DOCX file here</h3>
+                                    <input
 
-                                <p>or click to browse</p>
+                                        id="upload"
 
-                                <span>.doc .docx</span>
+                                        type="file"
 
-                            </label>
-                        </>
+                                        accept=".doc,.docx"
 
-                    )}
+                                        hidden
 
-                    {file && (
+                                        onChange={
+                                            handleFileChange
+                                        }
 
-                        <div className="file-card">
+                                    />
 
-                            <h3>{file.name}</h3>
+                                    <label
 
-                            <p>
-                                {(file.size / 1024).toFixed(1)} KB
-                            </p>
+                                        htmlFor="upload"
 
-                            <button
-                                className="remove-btn"
-                                onClick={() => setFile(null)}
-                            >
-                                <Trash2 size={18} />
-                                Remove File
-                            </button>
+                                        className="upload-area"
 
-                        </div>
+                                    >
 
-                    )}
+                                        <Upload size={34} />
 
-                </>
+                                        <h3>
 
-            )}
+                                            Drop your DOCX file here
 
-            {mode === "paste" && (
+                                        </h3>
 
-                <textarea
+                                        <p>
 
-                    className="transcript-textarea"
+                                            or click to browse
 
-                    placeholder="Paste your meeting transcript here..."
+                                        </p>
 
-                />
+                                        <span>
 
-            )}
+                                            .doc .docx
+
+                                        </span>
+
+                                    </label>
+
+                                </>
+
+                            )
+
+                        }
+
+                        {
+
+                            file && (
+
+                                <div className="file-card">
+
+                                    <h3>
+
+                                        {file.name}
+
+                                    </h3>
+
+                                    <p>
+
+                                        {
+
+                                            (
+                                                file.size / 1024
+                                            ).toFixed(1)
+
+                                        }{" "}
+
+                                        KB
+
+                                    </p>
+
+                                    <button
+
+                                        className="remove-btn"
+
+                                        onClick={() =>
+                                            setFile(null)
+                                        }
+
+                                    >
+
+                                        <Trash2 size={18} />
+
+                                        Remove File
+
+                                    </button>
+
+                                </div>
+
+                            )
+
+                        }
+
+                    </>
+
+                )
+
+            }
+
+            {
+
+                mode === "paste" && (
+
+                    <textarea
+
+                        className="transcript-textarea"
+
+                        placeholder="Paste your meeting transcript here..."
+
+                        value={text}
+
+                        onChange={(e) =>
+                            setText(e.target.value)
+                        }
+
+                    />
+
+                )
+
+            }
 
             <div className="transcript-footer">
 
-                <button className="clear-btn">
+                <button
+
+                    className="clear-btn"
+
+                    onClick={clearInput}
+
+                >
 
                     <Trash2 size={18} />
 
@@ -144,11 +299,27 @@ const TranscriptInput = () => {
 
                 </button>
 
-                <button className="generate-btn">
+                <button
+
+                    className="generate-btn"
+
+                    disabled={loading}
+
+                    onClick={handleGenerate}
+
+                >
 
                     <Sparkles size={18} />
 
-                    Generate MOM
+                    {
+
+                        loading
+
+                            ? "Generating..."
+
+                            : "Generate MOM"
+
+                    }
 
                 </button>
 

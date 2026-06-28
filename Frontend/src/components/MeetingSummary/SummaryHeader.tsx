@@ -7,7 +7,15 @@ import {
     GitBranch
 } from "lucide-react";
 
-const SummaryHeader = () => {
+import type { GenerateResponse } from "../../services/api";
+
+interface SummaryHeaderProps {
+    meeting: GenerateResponse;
+}
+
+const SummaryHeader = ({
+    meeting
+}: SummaryHeaderProps) => {
 
     return (
 
@@ -23,7 +31,7 @@ const SummaryHeader = () => {
 
                         <h2>AI Generated Meeting Minutes</h2>
 
-                        <p>Generated using Local Ollama</p>
+                        <p>Generated using {meeting.model}</p>
 
                     </div>
 
@@ -41,7 +49,11 @@ const SummaryHeader = () => {
 
                         <span>Model</span>
 
-                        <strong>llama3.2</strong>
+                        <strong>
+
+                            {meeting.model}
+
+                        </strong>
 
                     </div>
 
@@ -55,7 +67,11 @@ const SummaryHeader = () => {
 
                         <span>Time</span>
 
-                        <strong>2.1 s</strong>
+                        <strong>
+
+                            {meeting.processingTime.toFixed(2)} s
+
+                        </strong>
 
                     </div>
 
@@ -69,7 +85,11 @@ const SummaryHeader = () => {
 
                         <span>Prompt</span>
 
-                        <strong>v1</strong>
+                        <strong>
+
+                            v1
+
+                        </strong>
 
                     </div>
 

@@ -29,6 +29,7 @@ async def generate_mom(text:Optional[str]=Form(None),file:Optional[UploadFile]=F
         pipeline=result["pipeline"],
         meetingTitle=meeting.title,
         meetingSummary=meeting.executive_summary,
+        totalDuration=meeting.total_duration,
         decisions=meeting.decisions,
         actionItems=meeting.action_items
     )

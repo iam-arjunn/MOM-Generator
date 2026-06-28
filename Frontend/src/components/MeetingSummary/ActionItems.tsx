@@ -5,23 +5,15 @@ import {
     CircleUserRound
 } from "lucide-react";
 
-const tasks = [
+import type { GenerateResponse } from "../../services/api";
 
-    {
-        owner:"Arjun",
-        task:"Develop FastAPI Backend",
-        due:"28 Jun"
-    },
+interface ActionItemsProps {
+    meeting: GenerateResponse;
+}
 
-    {
-        owner:"Rahul",
-        task:"Complete Frontend UI",
-        due:"29 Jun"
-    }
-
-];
-
-const ActionItems = () => {
+const ActionItems = ({
+    meeting
+}: ActionItemsProps) => {
 
     return (
 
@@ -35,34 +27,60 @@ const ActionItems = () => {
 
             <div className="task-container">
 
-                {tasks.map((task,index)=>(
+                {
 
-                    <div
-                        className="task-card"
-                        key={index}
-                    >
+                    meeting.actionItems.length === 0 ? (
 
-                        <div className="task-owner">
+                        <p>No action items identified.</p>
 
-                            <CircleUserRound size={18}/>
+                    ) : (
 
-                            <strong>{task.owner}</strong>
+                        meeting.actionItems.map((item, index) => (
 
-                        </div>
+                            <div
+                                className="task-card"
+                                key={index}
+                            >
 
-                        <p>{task.task}</p>
+                                <div className="task-owner">
 
-                        <div className="task-date">
+                                    <CircleUserRound size={18} />
 
-                            <Calendar size={16}/>
+                                    <strong>
 
-                            {task.due}
+                                        {item.owner}
 
-                        </div>
+                                    </strong>
 
-                    </div>
+                                </div>
 
-                ))}
+                                <p>
+
+                                    {item.task}
+
+                                </p>
+
+                                <div className="task-date">
+
+                                    <Calendar size={16} />
+
+                                    {
+
+                                        item.due_date ??
+
+                                        "No Due Date"
+
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        ))
+
+                    )
+
+                }
 
             </div>
 
