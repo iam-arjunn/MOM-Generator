@@ -4,7 +4,7 @@ from utils.file_utils import extract_content, file_size
 
 class FileResponse(BaseModel):
     fileName: str
-    fileSize: str
+    size: str
     content: str
 
 async def process_file(file: UploadFile) -> FileResponse:
@@ -12,7 +12,7 @@ async def process_file(file: UploadFile) -> FileResponse:
     content = await extract_content(file)
     return FileResponse(
         fileName=file.filename,
-        fileSize= size,
+        size= size,
         content= content
     )
     

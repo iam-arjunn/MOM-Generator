@@ -1,6 +1,7 @@
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, status
 from typing import Optional
 from services.file_service import process_file
+from utils.size_utils import format_size
 
 
 router = APIRouter(
@@ -8,7 +9,7 @@ router = APIRouter(
     tags=["Generate"]
 )
 
-@router.post("/")
+@router.post("/", status_code=status.HTTP_201_CREATED)
 async def generate_mom(
     text: Optional[str] = Form(None),
     file: Optional[UploadFile] = File(None)
@@ -18,7 +19,11 @@ async def generate_mom(
 
     if file:
         response = await process_file(file)
-        return response
 
     if text:
-        return {"text": text}
+        response = {
+            "fileName": "-",
+            "size": format_size(len(text.encode("utf-8"))),
+            "content": text
+        }
+    return response
