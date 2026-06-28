@@ -1,13 +1,8 @@
 from utils.llm_helper import get_security_llm
 from utils.prompt_helper import load_prompt
 from langchain_core.prompts import ChatPromptTemplate
-from pydantic import BaseModel
 from utils.prompt_helper import load_prompt
-
-class PromptInjectionResponse(BaseModel):
-    is_prompt_injection: bool
-    confidence: int
-    reason: str
+from models.security import PromptInjectionResponse
 
 async def injection_layer2(transcript: str) -> PromptInjectionResponse:
     system_prompt = load_prompt("prompt_injection.txt")
