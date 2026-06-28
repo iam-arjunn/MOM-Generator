@@ -3,7 +3,6 @@ from pydantic import BaseModel
 from utils.file_utils import extract_content, file_size
 
 class FileResponse(BaseModel):
-    message: str
     fileName: str
     fileSize: str
     content: str

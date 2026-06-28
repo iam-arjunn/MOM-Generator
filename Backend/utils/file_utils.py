@@ -2,6 +2,12 @@ from docx import Document
 import io
 from fastapi import UploadFile, HTTPException
 import pypandoc
+import subprocess
+import tempfile
+import os
+from docx import Document
+import fitz 
+import io
 
 async def file_size(file: UploadFile) -> str:
     content = await file.read()
@@ -20,28 +26,38 @@ async def file_size(file: UploadFile) -> str:
 
 async def extract_content(file:UploadFile) ->str:
     if file:
-        if file.filename.endswith(".txt"):
+        if file.filename.endswith(".txt") or file.filename.endswith(".TXT"):
             content = await extract_from_txt(file)
             return content
-        elif file.filename.endswith(".doc"):
-            content = await extract_from_doc(file)
-            return content
-        elif file.filename.endswith(".docx"):
+        elif file.filename.endswith(".docx") or file.filename.endswith(".DOCX"):
             content = await extract_from_docx(file)
             return content
-        raise HTTPException(status_code=400, detail="Invalid file type.")
+        elif file.filename.endswith(".pdf") or file.filename.endswith(".PDF"):
+            return await extract_from_pdf(file)
+        raise HTTPException(status_code=400, detail="Only .txt, .pdf and .docx files are supported.")
 
 async def extract_from_txt(file: UploadFile) -> str:
     content = await file.read()
     text = content.decode("utf-8")
     return text
 
-async def extract_from_doc(file: UploadFile) -> str:
-    text = pypandoc.convert_file(file, "plain")
-    return text
-
 async def extract_from_docx(file: UploadFile) -> str:
-    doc = Document(file)
+    content = await file.read()
+    doc = Document(io.BytesIO(content))
+    await file.seek(0)
     full_text = [paragraph.text for paragraph in doc.paragraphs]
     text = '\n'.join(full_text)
+    return text
+
+async def extract_from_pdf(file: UploadFile) -> str:
+    content = await file.read()
+    pdf = fitz.open(stream=content, filetype="pdf")
+
+    text = ""
+    for page in pdf:
+        text += page.get_text()
+
+    await file.seek(0)
+    pdf.close()
+
     return text
