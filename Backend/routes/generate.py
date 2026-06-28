@@ -2,6 +2,7 @@ from fastapi import APIRouter, UploadFile, File, Form, HTTPException, status
 from typing import Optional
 from services.file_service import process_file
 from utils.size_utils import format_size
+from services.pipeline_service import ai_pipeline
 
 
 router = APIRouter(
@@ -26,4 +27,5 @@ async def generate_mom(
             "size": format_size(len(text.encode("utf-8"))),
             "content": text
         }
+    response = await ai_pipeline(response.content)
     return response
