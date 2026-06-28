@@ -32,7 +32,7 @@ const steps = [
 
     {
         icon: Bot,
-        title: "Ollama Generation",
+        title: "MOM Generation",
         status: "Waiting"
     },
 

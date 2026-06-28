@@ -30,7 +30,7 @@ const Header = () => {
                     color="#22C55E"
                 />
 
-                <span>Ollama Connected</span>
+                <span>Model Connected</span>
 
             </div>
 
