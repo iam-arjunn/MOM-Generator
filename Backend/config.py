@@ -2,6 +2,7 @@ from pydantic_settings import BaseSettings
 from pydantic import Field
 
 class Settings(BaseSettings):
+    GOOGLE_API_KEY: str = Field(alias="GoogleAPIKey")
     PROJECT_NAME: str = Field(alias="ProjectName")
     PROJECT_DESCRIPTION: str = Field(alias="ProjectDescription")
     PROJECT_VERSION: str = Field(alias="ProjectVersion")
