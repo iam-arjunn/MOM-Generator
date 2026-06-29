@@ -3,54 +3,54 @@ import "./AIProcessing.css";
 import {
     Shield,
     FileCheck,
-    FileJson,
-    RefreshCcw,
     Bot,
     ScanSearch,
     Clock3
 } from "lucide-react";
 
-const steps = [
+import type { PipelineStep } from "../../services/api";
+
+interface AIProcessingProps {
+
+    loading: boolean;
+
+    pipeline?: PipelineStep[];
+
+}
+
+const defaultSteps = [
 
     {
-        icon: FileCheck,
-        title: "Document Validation",
-        status: "Waiting"
+        name: "Text Cleaning",
+        icon: FileCheck
     },
 
     {
-        icon: Shield,
-        title: "PII Detection",
-        status: "Waiting"
+        name: "Input Validation",
+        icon: FileCheck
     },
 
     {
-        icon: ScanSearch,
-        title: "Prompt Injection Check",
-        status: "Waiting"
+        name: "Prompt Injection Detection",
+        icon: ScanSearch
     },
 
     {
-        icon: Bot,
-        title: "MOM Generation",
-        status: "Waiting"
+        name: "PII Masking",
+        icon: Shield
     },
 
     {
-        icon: FileJson,
-        title: "JSON Validation",
-        status: "Waiting"
-    },
-
-    {
-        icon: RefreshCcw,
-        title: "Retry Logic",
-        status: "Waiting"
+        name: "Meeting Minutes Generation",
+        icon: Bot
     }
 
 ];
 
-const AIProcessing = () => {
+const AIProcessing = ({
+    loading,
+    pipeline
+}: AIProcessingProps) => {
 
     return (
 
@@ -74,9 +74,28 @@ const AIProcessing = () => {
 
                 {
 
-                    steps.map((step, index) => {
+                    defaultSteps.map((step, index) => {
 
                         const Icon = step.icon;
+
+                        const backendStep =
+                            pipeline?.find(
+                                p => p.name === step.name
+                            );
+
+                        let status = "Waiting";
+
+                        if (loading) {
+
+                            status = "Running";
+
+                        }
+
+                        if (backendStep) {
+
+                            status = backendStep.status;
+
+                        }
 
                         return (
 
@@ -89,15 +108,64 @@ const AIProcessing = () => {
 
                                     <Icon size={18} />
 
-                                    <span>{step.title}</span>
+                                    <span>
+
+                                        {step.name}
+
+                                    </span>
 
                                 </div>
 
-                                <span className="waiting">
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        alignItems: "flex-end"
+                                    }}
+                                >
 
-                                    {step.status}
+                                    <span
+                                        className={
+                                            status === "Completed"
+                                                ? "completed"
+                                                : status === "Running"
+                                                ? "running"
+                                                : "waiting"
+                                        }
+                                    >
 
-                                </span>
+                                        {status}
+
+                                    </span>
+
+                                    {
+
+                                        backendStep?.duration_ms !==
+                                            undefined && (
+
+                                            <small>
+
+                                                {
+
+                                                    backendStep.duration_ms >=
+                                                    1000
+
+                                                        ? `${(
+                                                              backendStep.duration_ms /
+                                                              1000
+                                                          ).toFixed(2)} s`
+
+                                                        : `${backendStep.duration_ms} ms`
+
+                                                }
+
+                                            </small>
+
+                                        )
+
+                                    }
+
+                                </div>
 
                             </div>
 

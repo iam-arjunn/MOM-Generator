@@ -108,16 +108,26 @@
 
 }
 
+.completed{
+
+    color:#22C55E;
+
+    font-weight:600;
+
+}
+
+.running{
+
+    color:#3B82F6;
+
+    font-weight:600;
+
+}
+
 .waiting{
 
-    padding:6px 12px;
+    color:#9CA3AF;
 
-    background:#3b3b3b;
-
-    border-radius:999px;
-
-    color:var(--text-secondary);
-
-    font-size:13px;
+    font-weight:600;
 
 }

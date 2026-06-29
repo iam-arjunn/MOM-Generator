@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import Header from "../components/Header";
 import TranscriptInput from "../components/TranscriptInput";
 import MeetingSummary from "../components/MeetingSummary";
-import AIPipeline from "../components/AIProcessing";
+import AIProcessing from "../components/AIProcessing";
 
 import { generateMOM } from "../services/api";
 import type { GenerateResponse } from "../services/api";
@@ -131,7 +131,10 @@ const Home = () => {
 
                 <div className="pipeline-panel">
 
-                    <AIPipeline />
+                    <AIProcessing
+                        loading={loading}
+                        pipeline={meeting?.pipeline}
+                    />
 
                 </div>
 
