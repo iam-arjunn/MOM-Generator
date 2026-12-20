@@ -1,4 +1,4 @@
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen) ![Category](https://img.shields.io/badge/Category-Project-blue)
 # AI MOM Generator
 
 A full-stack AI application that transforms meeting transcripts into structured, professional meeting minutes using Large Language Models (LLMs).
