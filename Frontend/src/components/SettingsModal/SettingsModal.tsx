@@ -110,7 +110,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                     <p className="settings-note">
                         Your API key is stored only in your browser&apos;s{" "}
                         <code>localStorage</code> and sent per request via{" "}
-                        <code>X-Gemini-Api-Key</code> header. Nothing is hardcoded on the server.
+                        <code>X-Gemini-Api-Key</code> header. 
                     </p>
 
                     <label className="settings-label">
