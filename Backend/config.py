@@ -1,14 +1,18 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
-class Settings(BaseSettings):
-    GOOGLE_API_KEY: str = Field(alias="GoogleAPIKey")
-    MODEL_NAME: str = Field(alias="ModelName")
-    PROJECT_NAME: str = Field(alias="ProjectName")
-    PROJECT_DESCRIPTION: str = Field(alias="ProjectDescription")
-    PROJECT_VERSION: str = Field(alias="ProjectVersion")
 
-    class Config:
-        env_file = ".env"
+class Settings(BaseSettings):
+    GOOGLE_API_KEY: str = Field(default="", alias="GoogleAPIKey")
+    MODEL_NAME: str = Field(default="gemini-2.5-flash", alias="ModelName")
+    PROJECT_NAME: str = Field(default="AI MOM Generator", alias="ProjectName")
+    PROJECT_DESCRIPTION: str = Field(
+        default="Generate structured Minutes of Meeting using user-configured Gemini API keys.",
+        alias="ProjectDescription",
+    )
+    PROJECT_VERSION: str = Field(default="2.0.0", alias="ProjectVersion")
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
 
 settings = Settings()

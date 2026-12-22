@@ -40,3 +40,19 @@ textarea{
 
     font:inherit;
 }
+
+@media print {
+    .no-print,
+    .header {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+    .summary-panel {
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+    }
+}

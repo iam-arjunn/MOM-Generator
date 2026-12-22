@@ -1,7 +1,5 @@
 import "./MeetingSummary.css";
-
-import type { GenerateResponse } from "../../services/api";
-
+import type { GenerateResponse } from "../../types/mom.types";
 import SummaryHeader from "./SummaryHeader";
 import SummaryCard from "./SummaryCard";
 import ExecutiveSummary from "./ExecutiveSummary";
@@ -13,40 +11,17 @@ interface MeetingSummaryProps {
     meeting: GenerateResponse;
 }
 
-const MeetingSummary = ({
-    meeting
-}: MeetingSummaryProps) => {
-
+const MeetingSummary = ({ meeting }: MeetingSummaryProps) => {
     return (
-
         <div className="meeting-summary">
-
-            <SummaryHeader
-                meeting={meeting}
-            />
-
-            <SummaryCard
-                meeting={meeting}
-            />
-
-            <ExecutiveSummary
-                meeting={meeting}
-            />
-
-            <DecisionList
-                meeting={meeting}
-            />
-
-            <ActionItems
-                meeting={meeting}
-            />
-
-            <SummaryToolbar />
-
+            <SummaryHeader meeting={meeting} />
+            <SummaryCard meeting={meeting} />
+            <ExecutiveSummary meeting={meeting} />
+            <DecisionList meeting={meeting} />
+            <ActionItems meeting={meeting} />
+            <SummaryToolbar meeting={meeting} />
         </div>
-
     );
-
 };
 
 export default MeetingSummary;
