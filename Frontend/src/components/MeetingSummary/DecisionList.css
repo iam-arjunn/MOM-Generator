@@ -1,53 +1,36 @@
-.decision-list{
-
-    margin-top:28px;
-
+.decision-list {
+  margin-top: 4px;
 }
 
-.decision-container{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:12px;
-
+.decision-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.decision-card{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
-
-    padding:16px;
-
-    border-radius:14px;
-
-    background:var(--bg-secondary);
-
-    border:1px solid var(--border);
-
-    transition:.2s;
-
+.decision-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
 }
 
-.decision-card:hover{
-
-    border-color:var(--accent);
-
+.decision-card:hover {
+  border-color: var(--accent-border);
 }
 
-.decision-card svg{
-
-    color:var(--success);
-
+.decision-card svg {
+  color: var(--success);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.decision-card span{
-
-    color:var(--text-primary);
-
+.decision-card span {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.55;
 }
