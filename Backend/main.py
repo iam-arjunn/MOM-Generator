@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
 from config import settings
 from routes.generate import router
 
@@ -9,17 +11,86 @@ app = FastAPI(
     version=settings.PROJECT_VERSION,
 )
 
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://iam-arjunn.github.io",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://iam-arjunn.github.io",
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],  # Allows X-Gemini-Api-Key and X-Gemini-Model
 )
+
+
+def _cors_headers(request: Request) -> dict:
+    origin = request.headers.get("origin")
+    if origin and origin in ALLOWED_ORIGINS:
+        return {
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+        }
+    return {}
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    detail = exc.detail
+    if isinstance(detail, dict):
+        error_type = detail.get("error", "HTTPException")
+        message = detail.get("message", str(detail))
+    else:
+        error_type = "HTTPException"
+        message = str(detail)
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "ok": False,
+            "error": error_type,
+            "message": message,
+            "status": exc.status_code,
+            "detail": detail,
+        },
+        headers=_cors_headers(request),
+    )
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    error_msg = str(exc)
+
+    if "NOT_FOUND" in error_msg or "404" in error_msg:
+        status_code = 404
+        error_type = "ModelNotFound"
+    elif "RESOURCE_EXHAUSTED" in error_msg or "429" in error_msg:
+        status_code = 429
+        error_type = "RateLimitExceeded"
+    elif "API_KEY_INVALID" in error_msg or "401" in error_msg or "403" in error_msg:
+        status_code = 401
+        error_type = "InvalidAPIKey"
+    else:
+        status_code = 500
+        error_type = type(exc).__name__
+
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "ok": False,
+            "error": error_type,
+            "message": error_msg,
+            "status": status_code,
+            "detail": {
+                "error": error_type,
+                "message": error_msg,
+            },
+        },
+        headers=_cors_headers(request),
+    )
+
 
 app.include_router(router)
 

@@ -1,0 +1,137 @@
+.error-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1200;
+}
+
+.error-modal {
+    width: 100%;
+    max-width: 480px;
+    background: #0f172a;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    color: #f8fafc;
+}
+
+.error-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: rgba(239, 68, 68, 0.12);
+    border-bottom: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.error-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #f87171;
+}
+
+.error-modal-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.error-modal-close {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 6px;
+}
+
+.error-modal-close:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.error-modal-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.error-modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.error-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.error-badge.secondary {
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+.error-modal-message {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+    word-break: break-word;
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.error-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.error-btn-copy,
+.error-btn-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+.error-btn-copy {
+    background: rgba(148, 163, 184, 0.16);
+    color: #e2e8f0;
+}
+
+.error-btn-copy:hover {
+    background: rgba(148, 163, 184, 0.25);
+}
+
+.error-btn-ok {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.error-btn-ok:hover {
+    background: #dc2626;
+}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { RefreshCw, ExternalLink, KeyRound, Cpu, Trash2, X } from "lucide-react";
+import { RefreshCw, ExternalLink, KeyRound, Cpu, Trash2, X, PlugZap } from "lucide-react";
 import type { AISettings, ModelOption } from "../../types/mom.types";
+import { testGeminiAPIConnection } from "../../services/api";
 import "./SettingsModal.css";
 
 interface SettingsModalProps {
@@ -12,8 +13,8 @@ interface SettingsModalProps {
 }
 
 const FALLBACK_MODELS: ModelOption[] = [
-    { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Default)" },
-    { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite (Fast)" },
+    { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (Default)" },
+    { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
     { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (Higher Quality)" },
 ];
 
@@ -30,14 +31,25 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
     const [models, setModels] = useState<ModelOption[]>(FALLBACK_MODELS);
     const [loadingModels, setLoadingModels] = useState(false);
     const [modelStatus, setModelStatus] = useState<string>("");
+    const [testingApi, setTestingApi] = useState(false);
+    const [apiStatus, setApiStatus] = useState<{ ok: boolean; message: string } | null>(null);
 
     useEffect(() => {
         setApiKey(settings.apiKey);
         setModel(settings.model);
+        setApiStatus(null);
         if (isOpen && settings.apiKey.trim()) {
             void fetchAvailableModels(settings.apiKey);
         }
     }, [settings, isOpen]);
+
+    const handleTestApiConnection = async () => {
+        setTestingApi(true);
+        setApiStatus(null);
+        const result = await testGeminiAPIConnection(apiKey, model);
+        setApiStatus(result);
+        setTestingApi(false);
+    };
 
     const fetchAvailableModels = async (keyToUse: string) => {
         const trimmed = keyToUse.trim();
@@ -110,7 +122,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                     <p className="settings-note">
                         Your API key is stored only in your browser&apos;s{" "}
                         <code>localStorage</code> and sent per request via{" "}
-                        <code>X-Gemini-Api-Key</code> header. 
+                        <code>X-Gemini-Api-Key</code> header. Nothing is hardcoded on the server.
                     </p>
 
                     <label className="settings-label">
@@ -119,7 +131,10 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                             <input
                                 type={showKey ? "text" : "password"}
                                 value={apiKey}
-                                onChange={(e) => setApiKey(e.target.value)}
+                                onChange={(e) => {
+                                    setApiKey(e.target.value);
+                                    setApiStatus(null);
+                                }}
                                 placeholder="Paste your Gemini API key..."
                                 autoComplete="off"
                                 className="settings-input"
@@ -162,7 +177,10 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                         </div>
                         <select
                             value={model}
-                            onChange={(e) => setModel(e.target.value)}
+                            onChange={(e) => {
+                                setModel(e.target.value);
+                                setApiStatus(null);
+                            }}
                             className="settings-input"
                         >
                             {!models.some((m) => m.id === model) && model && (
@@ -177,6 +195,32 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                         {modelStatus && <small className="settings-status-text">{modelStatus}</small>}
                     </div>
 
+                    <div className="settings-label">
+                        <div className="settings-model-header">
+                            <span className="settings-model-title">
+                                <PlugZap size={14} />
+                                API Connection Test
+                            </span>
+                            <button
+                                type="button"
+                                className="settings-refresh-btn"
+                                onClick={() => void handleTestApiConnection()}
+                                disabled={testingApi}
+                            >
+                                <RefreshCw size={13} className={testingApi ? "spin" : ""} />
+                                {testingApi ? "Testing..." : "Test API Key"}
+                            </button>
+                        </div>
+                        {apiStatus && (
+                            <small
+                                className="settings-status-text"
+                                style={{ color: apiStatus.ok ? "#22c55e" : "#f87171" }}
+                            >
+                                {apiStatus.message}
+                            </small>
+                        )}
+                    </div>
+
                     <div className="settings-actions">
                         <button
                             type="button"
@@ -186,6 +230,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                                 setApiKey("");
                                 setModels(FALLBACK_MODELS);
                                 setModelStatus("");
+                                setApiStatus(null);
                             }}
                         >
                             <Trash2 size={14} />

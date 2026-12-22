@@ -6,7 +6,7 @@ const MAX_HISTORY = 15;
 
 export const DEFAULT_SETTINGS: AISettings = {
     apiKey: "",
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
 };
 
 export function loadAISettings(): AISettings {
