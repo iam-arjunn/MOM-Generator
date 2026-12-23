@@ -1,47 +1,52 @@
-/* Design Tokens — Refined Dark SaaS Theme */
+/* Design Tokens — Institutional Monochrome Theme (Linear / Harvey AI / Geist) */
 :root {
   /* Surfaces */
-  --bg-primary: #0f1115;
-  --bg-card: #161920;
-  --bg-secondary: #1d212a;
-  --bg-hover: #252b36;
-  --bg-elevated: #1e232d;
+  --bg-primary: #09090b;
+  --bg-card: #111113;
+  --bg-secondary: #0c0c0e;
+  --bg-hover: #1c1c20;
+  --bg-elevated: #18181b;
 
   /* Text */
-  --text-primary: #f3f4f6;
-  --text-secondary: #b4bcc8;
-  --text-muted: #7c8798;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
 
   /* Borders */
-  --border: #282e3b;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-focus: rgba(16, 163, 127, 0.55);
+  --border: #27272a;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-focus: #52525b;
 
-  /* Accent */
-  --accent: #10a37f;
-  --accent-hover: #0d8c6d;
-  --accent-soft: rgba(16, 163, 127, 0.12);
-  --accent-border: rgba(16, 163, 127, 0.28);
+  /* Primary Monochrome Accent */
+  --accent: #f4f4f5;
+  --accent-hover: #ffffff;
+  --accent-ink: #09090b;
+  --accent-soft: rgba(244, 244, 245, 0.06);
+  --accent-border: #3f3f46;
 
-  /* Status */
-  --success: #22c55e;
-  --success-soft: rgba(34, 197, 94, 0.12);
-  --warning: #f59e0b;
-  --warning-soft: rgba(245, 158, 11, 0.12);
-  --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.12);
-  --info: #3b82f6;
+  /* Restrained Semantic Status Only */
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.08);
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.08);
+  --danger: #fca5a5;
+  --danger-soft: rgba(239, 68, 68, 0.08);
+  --info: #d4d4d8;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Layout & Radii */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 12px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.22);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  /* Elevation */
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.025) inset;
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
 
   /* Container */
-  --container-max: 1320px;
+  --container-max: 1180px;
 }

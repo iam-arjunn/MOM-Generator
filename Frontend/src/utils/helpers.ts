@@ -1,12 +1,19 @@
-import type { AISettings, GenerateResponse, HistoryItem } from "../types/mom.types";
+import type { AISettings, GenerateResponse } from "../types/mom.types";
 
 const SETTINGS_KEY = "mom_gemini_settings";
-const HISTORY_KEY = "mom_meeting_history";
-const MAX_HISTORY = 15;
 
 export const DEFAULT_SETTINGS: AISettings = {
     apiKey: "",
     model: "gemini-3.5-flash-lite",
+    historyStorageMode: "indexeddb",
+    supabaseUrl: "",
+    supabaseAnonKey: "",
+    supabaseTable: "mom_history",
+};
+
+const DEPRECATED_MODELS: Record<string, string> = {
+    "gemini-2.5-flash": "gemini-3.5-flash-lite",
+    "gemini-2.0-flash": "gemini-3.5-flash-lite",
 };
 
 export function loadAISettings(): AISettings {
@@ -14,9 +21,17 @@ export function loadAISettings(): AISettings {
         const raw = localStorage.getItem(SETTINGS_KEY);
         if (!raw) return DEFAULT_SETTINGS;
         const parsed = JSON.parse(raw) as Partial<AISettings>;
+        const rawModel = parsed.model?.trim() || DEFAULT_SETTINGS.model;
         return {
+            ...DEFAULT_SETTINGS,
+            ...parsed,
             apiKey: parsed.apiKey ?? "",
-            model: parsed.model || DEFAULT_SETTINGS.model,
+            model: DEPRECATED_MODELS[rawModel] ?? rawModel,
+            historyStorageMode:
+                parsed.historyStorageMode === "supabase" ? "supabase" : "indexeddb",
+            supabaseUrl: parsed.supabaseUrl ?? "",
+            supabaseAnonKey: parsed.supabaseAnonKey ?? "",
+            supabaseTable: parsed.supabaseTable?.trim() || "mom_history",
         };
     } catch {
         return DEFAULT_SETTINGS;
@@ -28,39 +43,15 @@ export function saveAISettings(settings: AISettings): void {
 }
 
 export function clearAISettings(): void {
-    localStorage.removeItem(SETTINGS_KEY);
-}
-
-export function loadHistory(): HistoryItem[] {
     try {
-        const raw = localStorage.getItem(HISTORY_KEY);
-        if (!raw) return [];
-        return JSON.parse(raw) as HistoryItem[];
+        const existing = loadAISettings();
+        saveAISettings({
+            ...existing,
+            apiKey: "",
+        });
     } catch {
-        return [];
+        localStorage.removeItem(SETTINGS_KEY);
     }
-}
-
-export function saveToHistory(meeting: GenerateResponse): HistoryItem[] {
-    const existing = loadHistory();
-    const item: HistoryItem = {
-        id: `${Date.now()}`,
-        savedAt: new Date().toLocaleString(),
-        meeting,
-    };
-    const updated = [item, ...existing].slice(0, MAX_HISTORY);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
-    return updated;
-}
-
-export function deleteHistoryItem(id: string): HistoryItem[] {
-    const updated = loadHistory().filter((item) => item.id !== id);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
-    return updated;
-}
-
-export function clearHistory(): void {
-    localStorage.removeItem(HISTORY_KEY);
 }
 
 export function meetingToMarkdown(meeting: GenerateResponse): string {
@@ -99,7 +90,11 @@ ${actions}
 `;
 }
 
-export function downloadTextFile(filename: string, content: string, mime = "text/plain;charset=utf-8"): void {
+export function downloadTextFile(
+    filename: string,
+    content: string,
+    mime = "text/plain;charset=utf-8"
+): void {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

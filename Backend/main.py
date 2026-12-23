@@ -1,9 +1,12 @@
+import os
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from config import settings
 from routes.generate import router
+from routes.storage import router as storage_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -11,11 +14,17 @@ app = FastAPI(
     version=settings.PROJECT_VERSION,
 )
 
-ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://iam-arjunn.github.io",
-]
+
+def _get_allowed_origins() -> list[str]:
+    raw = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,https://iam-arjunn.github.io",
+    )
+    origins = [origin.strip() for origin in raw.split(",") if origin.strip()]
+    return origins or ["https://iam-arjunn.github.io"]
+
+
+ALLOWED_ORIGINS = _get_allowed_origins()
 
 app.add_middleware(
     CORSMiddleware,
@@ -93,6 +102,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 app.include_router(router)
+app.include_router(storage_router)
 
 
 @app.get("/information", tags=["Information"])

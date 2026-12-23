@@ -3,7 +3,19 @@ import { loadAISettings } from "../utils/helpers";
 
 export type { ActionItem, PipelineStep, GenerateResponse } from "../types/mom.types";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const PROD_API_ORIGIN = (
+    import.meta.env.VITE_API_BASE_URL?.trim() || "https://mom-generator-api-g9zs.onrender.com"
+).replace(/\/+$/, "");
+
+/**
+ * Resolves backend API URLs:
+ * - Local dev: uses relative /api/... path proxied by Vite server.proxy.
+ * - Production build: targets VITE_API_BASE_URL (or the deployed Render backend).
+ */
+export function resolveApiUrl(path: string): string {
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    return import.meta.env.DEV ? `/api${normalized}` : `${PROD_API_ORIGIN}${normalized}`;
+}
 
 export class AppApiError extends Error {
     public status?: number;
@@ -53,13 +65,13 @@ export async function testGeminiAPIConnection(
             return {
                 ok: true,
                 status: res.status,
-                message: `API connection successful! Model "${trimmedModel}" is active and ready.`,
+                message: `Connection verified. Model "${trimmedModel}" is active.`,
             };
         }
 
         let errMsg = `Gemini API returned HTTP ${res.status}.`;
         try {
-            const data = await res.json();
+            const data = (await res.json()) as { error?: { message?: string } };
             if (data?.error?.message) {
                 errMsg = data.error.message;
             }
@@ -105,7 +117,7 @@ export async function generateMOM(
 
     let response: Response;
     try {
-        response = await fetch(`${API_BASE_URL}/generate/`, {
+        response = await fetch(resolveApiUrl("/generate/"), {
             method: "POST",
             headers: {
                 "X-Gemini-Api-Key": apiKey.trim(),
@@ -115,7 +127,7 @@ export async function generateMOM(
         });
     } catch {
         throw new AppApiError(
-            `Unable to reach the server at ${API_BASE_URL}. If hosted on Render free tier, it may be waking up—please wait 30–60 seconds and try again.`,
+            "Unable to reach the backend server. If hosted on a free tier, it may be waking up—please wait 30–60 seconds and try again.",
             0,
             "NetworkError"
         );
@@ -125,17 +137,24 @@ export async function generateMOM(
         let errorMessage = `Request failed (HTTP ${response.status}).`;
         let errorType = `HTTP_${response.status}`;
         try {
-            const error = await response.json();
+            const error = (await response.json()) as {
+                message?: string;
+                error?: string;
+                detail?: string | { message?: string; error?: string };
+            };
             errorMessage =
                 error.message ??
-                error.detail?.message ??
-                (typeof error.detail === "string" ? error.detail : errorMessage);
-            errorType = error.error ?? error.detail?.error ?? errorType;
+                (typeof error.detail === "object" ? error.detail?.message : error.detail) ??
+                errorMessage;
+            errorType =
+                error.error ??
+                (typeof error.detail === "object" ? error.detail?.error : undefined) ??
+                errorType;
         } catch {
             // Keep fallback message
         }
         throw new AppApiError(errorMessage, response.status, errorType);
     }
 
-    return await response.json();
+    return (await response.json()) as GenerateResponse;
 }

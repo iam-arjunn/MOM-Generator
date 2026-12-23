@@ -4,7 +4,7 @@ from pydantic import Field
 
 class Settings(BaseSettings):
     GOOGLE_API_KEY: str = Field(default="", alias="GoogleAPIKey")
-    MODEL_NAME: str = Field(default="gemini-2.5-flash", alias="ModelName")
+    MODEL_NAME: str = Field(default="gemini-3.5-flash-lite", alias="ModelName")
     PROJECT_NAME: str = Field(default="AI MOM Generator", alias="ProjectName")
     PROJECT_DESCRIPTION: str = Field(
         default="Generate structured Minutes of Meeting using user-configured Gemini API keys.",

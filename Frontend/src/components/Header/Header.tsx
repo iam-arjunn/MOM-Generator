@@ -1,5 +1,5 @@
 import "./Header.css";
-import { Bot, Circle, Settings, History } from "lucide-react";
+import { FileText, Settings, History } from "lucide-react";
 
 interface HeaderProps {
     hasApiKey: boolean;
@@ -20,21 +20,21 @@ const Header = ({
         <header className="header">
             <div className="header-left">
                 <div className="logo">
-                    <Bot size={28} />
+                    <FileText size={16} strokeWidth={1.8} />
                 </div>
-                <div>
+                <div className="header-brand">
                     <h1>AI MOM Generator</h1>
-                    <p className="header-subtitle">Structured meeting minutes powered by Gemini</p>
+                    <span className="header-divider" aria-hidden="true" />
+                    <p className="header-subtitle">Executive Meeting Minutes</p>
                 </div>
             </div>
 
             <div className="header-right">
-                <div className="status" title={`Active model: ${activeModel}`}>
-                    <Circle
-                        size={10}
-                        fill={hasApiKey ? "#22C55E" : "#F59E0B"}
-                        color={hasApiKey ? "#22C55E" : "#F59E0B"}
-                    />
+                <div
+                    className={`status ${hasApiKey ? "status-ready" : "status-missing"}`}
+                    title={`Active model: ${activeModel}`}
+                >
+                    <span className="status-dot" aria-hidden="true" />
                     <span>{hasApiKey ? activeModel : "API Key Required"}</span>
                 </div>
 
@@ -44,7 +44,7 @@ const Header = ({
                     onClick={onOpenHistory}
                     aria-label="Open Meeting History"
                 >
-                    <History size={17} />
+                    <History size={14} strokeWidth={1.75} />
                     <span>History</span>
                     {historyCount > 0 && <span className="header-badge">{historyCount}</span>}
                 </button>
@@ -55,7 +55,7 @@ const Header = ({
                     onClick={onOpenSettings}
                     aria-label="Open AI Settings"
                 >
-                    <Settings size={17} />
+                    <Settings size={14} strokeWidth={1.75} />
                     <span>Settings</span>
                 </button>
             </div>

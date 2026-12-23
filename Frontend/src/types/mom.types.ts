@@ -1,6 +1,12 @@
+export type HistoryStorageMode = "indexeddb" | "supabase";
+
 export interface AISettings {
     apiKey: string;
     model: string;
+    historyStorageMode: HistoryStorageMode;
+    supabaseUrl: string;
+    supabaseAnonKey: string;
+    supabaseTable: string;
 }
 
 export interface ModelOption {
@@ -36,5 +42,6 @@ export interface GenerateResponse {
 export interface HistoryItem {
     id: string;
     savedAt: string;
+    createdAt?: string;
     meeting: GenerateResponse;
 }
